@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jorge Pontes | Infraestrutura de TI &amp; Desenvolvimento Web</title>
-    <meta name="description" content="Jorge Pontes, Analista de Infraestrutura de TI (Proxmox, pfSense, MikroTik) e desenvolvedor web freelancer de sistemas sob medida de ponta a ponta.">
+    <title data-i18n="meta.title">Jorge Pontes | Infraestrutura de TI &amp; Desenvolvimento Web</title>
+    <meta name="description" data-i18n-attr="content:meta.description" content="Jorge Pontes, Analista de Infraestrutura de TI (Proxmox, pfSense, MikroTik) e desenvolvedor web freelancer de sistemas sob medida de ponta a ponta.">
     <meta name="theme-color" content="#071220">
     <link rel="icon" type="image/x-icon" href="img/20251103_1152_Logo Futurista JP_simple_compose_01k95390bmewasjzc169mhg06s.png">
     <script>document.documentElement.classList.add('js');</script>
@@ -36,19 +36,24 @@
                 </a>
 
                 <div class="nav-links" id="navLinks">
-                    <a href="#home" class="nav-link active">Início</a>
-                    <a href="#about" class="nav-link">Sobre</a>
-                    <a href="#projects" class="nav-link">Projetos</a>
-                    <a href="#skills" class="nav-link">Skills</a>
-                    <a href="#contact" class="nav-link">Contato</a>
+                    <a href="#home" class="nav-link active" data-i18n="nav.home">Início</a>
+                    <a href="#about" class="nav-link" data-i18n="nav.about">Sobre</a>
+                    <a href="#projects" class="nav-link" data-i18n="nav.projects">Projetos</a>
+                    <a href="#skills" class="nav-link" data-i18n="nav.skills">Skills</a>
+                    <a href="#contact" class="nav-link" data-i18n="nav.contact">Contato</a>
                 </div>
 
                 <div class="nav-actions">
+                    <button class="lang-switch" id="langSwitch" type="button" aria-label="Mudar idioma para inglês">
+                        <span class="lang-thumb" aria-hidden="true"></span>
+                        <span class="lang-option" aria-hidden="true">PT</span>
+                        <span class="lang-option" aria-hidden="true">EN</span>
+                    </button>
                     <a href="https://github.com/jorgeapontes" target="_blank" class="github-btn">
                         <i class="fab fa-github"></i>
                         <span>GitHub</span>
                     </a>
-                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" data-i18n-attr="aria-label:ui.menu">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -73,25 +78,25 @@
 
     <main>
         <!-- ===================== SLIDE: CAPA ===================== -->
-        <section id="home" class="slide hero" data-title="Início">
+        <section id="home" class="slide hero" data-title="Início" data-i18n-attr="data-title:nav.home">
             <div class="hero-bg-text" data-parallax="0.25" aria-hidden="true">JORGE</div>
             <div class="container">
                 <div class="hero-content">
                     <div class="hero-text">
                         <h1 class="hero-title">
-                            <span class="hero-hello" data-reveal="up" style="--d: .1s">Olá, eu sou o</span>
+                            <span class="hero-hello" data-reveal="up" style="--d: .1s" data-i18n="hero.hello">Olá, eu sou o</span>
                             <span class="gradient-text hero-name" data-split>Jorge</span>
                         </h1>
-                        <p class="hero-description typewriter" id="typewriter">Analista de Infraestrutura de TI e desenvolvedor web. Cuido de redes e servidores (Proxmox, pfSense, MikroTik) e crio sistemas sob medida de ponta a ponta.</p>
+                        <p class="hero-description typewriter" id="typewriter" data-i18n="hero.description">Analista de Infraestrutura de TI e desenvolvedor web. Cuido de redes e servidores (Proxmox, pfSense, MikroTik) e crio sistemas sob medida de ponta a ponta.</p>
 
                         <div class="hero-actions" data-reveal="up" style="--d: .8s">
                             <a href="#about" class="btn btn-primary">
                                 <i class="fas fa-briefcase"></i>
-                                Ver Experiência
+                                <span data-i18n="hero.experience">Ver Experiência</span>
                             </a>
                             <a href="#projects" class="btn btn-secondary">
                                 <i class="fas fa-rocket"></i>
-                                Ver Projetos
+                                <span data-i18n="hero.projects">Ver Projetos</span>
                             </a>
                         </div>
                     </div>
@@ -106,39 +111,39 @@
                 </div>
             </div>
 
-            <a href="#about" class="scroll-cue" aria-label="Próximo slide">
-                <span>Role para começar</span>
+            <a href="#about" class="scroll-cue" aria-label="Próximo slide" data-i18n-attr="aria-label:ui.nextSlide">
+                <span data-i18n="hero.scroll">Role para começar</span>
                 <i class="fas fa-arrow-down"></i>
             </a>
         </section>
 
         <!-- ===================== SLIDE: SOBRE ===================== -->
-        <section id="about" class="slide about" data-title="Sobre">
+        <section id="about" class="slide about" data-title="Sobre" data-i18n-attr="data-title:nav.about">
             <div class="container">
                 <div class="section-header">
                     <h2 class="section-title" data-reveal="up">
                         <span class="section-number">01.</span>
-                        Sobre Mim
+                        <span data-i18n="about.title">Sobre Mim</span>
                     </h2>
-                    <p class="section-subtitle" data-reveal="up" style="--d: .1s">Infraestrutura de TI e desenvolvimento web sob medida</p>
+                    <p class="section-subtitle" data-reveal="up" style="--d: .1s" data-i18n="about.subtitle">Infraestrutura de TI e desenvolvimento web sob medida</p>
                 </div>
 
                 <div class="about-content">
                     <div class="about-text" data-stagger>
-                        <p>
+                        <p data-i18n="about.p1">
                             Trabalho como <span class="highlight">Analista de Infraestrutura de TI</span> na Intelligence IT, com projetos de implantação de novos clientes, redes e servidores, no dia a dia com virtualização (Proxmox), firewalls (pfSense) e roteadores MikroTik. Acredito que a tecnologia só é eficiente quando facilita a vida das pessoas, por isso foco em automação de processos e na melhoria contínua do ambiente.
                         </p>
-                        <p>
+                        <p data-i18n="about.p2">
                             Em paralelo, atuo como <span class="highlight">desenvolvedor web freelancer</span>, entregando projetos completos. Já coloquei no ar sistemas cuidando de toda a <span class="highlight">stack</span>: front-end, back-end e banco de dados.
                         </p>
-                        <p>
+                        <p data-i18n="about.p3">
                             Sou formado em <span class="highlight">Análise e Desenvolvimento de Sistemas pela FATEC Jundiaí</span>, o que reforça minha base em programação (C#, PHP, Python) e banco de dados. Tenho inglês avançado e experiência com Git/GitHub, monitoramento (Grafana) e gestão de projetos (Trello e Notion).
                         </p>
                     </div>
 
                     <div class="about-social" data-reveal="right">
-                        <h3>Conecte-se comigo</h3>
-                        <div class="social-links">
+                        <h3 data-i18n="about.connect">Conecte-se comigo</h3>
+                        <div class="social-links" data-stagger>
                             <a href="https://www.linkedin.com/in/jorgepontes13" target="_blank" class="social-link">
                                 <i class="fab fa-linkedin"></i>
                                 LinkedIn
@@ -157,7 +162,7 @@
                     <div class="experience">
                         <h3 class="experience-title" data-reveal="up">
                             <i class="fas fa-briefcase"></i>
-                            Experiência
+                            <span data-i18n="exp.title">Experiência</span>
                         </h3>
 
                         <ol class="timeline">
@@ -167,26 +172,26 @@
                                     <header class="timeline-head">
                                         <img src="img/intelligenceIT.jpg" alt="Logo Intelligence IT" class="timeline-logo">
                                         <div>
-                                            <span class="timeline-period">mar. 2026 – o momento <span class="timeline-now">Atual</span></span>
-                                            <h4>Analista de Infraestrutura de TI</h4>
-                                            <p class="timeline-company">Intelligence IT · Tempo integral · Jundiaí, SP</p>
+                                            <span class="timeline-period" data-i18n="exp.1.period">mar. 2026 – o momento <span class="timeline-now">Atual</span></span>
+                                            <h4 data-i18n="exp.1.role">Analista de Infraestrutura de TI</h4>
+                                            <p class="timeline-company" data-i18n="exp.1.company">Intelligence IT · Tempo integral · Jundiaí, SP</p>
                                         </div>
                                     </header>
-                                    <p class="timeline-text">
+                                    <p class="timeline-text" data-i18n="exp.1.text">
                                         Implantação de projetos de novos clientes e gerenciamento de infraestrutura, tanto no
                                         ambiente local quanto em servidores na nuvem. Iniciei do zero o controle dos pontos
                                         críticos dos ambientes, como rotinas de backup, automações e aplicação de GPOs.
                                     </p>
-                                    <ul class="timeline-list">
-                                        <li>Gestão de projetos de implantação</li>
-                                        <li>Administração de servidores, máquinas virtuais e firewalls</li>
-                                        <li>Ambientes virtualizados com Proxmox</li>
-                                        <li>Roteadores MikroTik e firewalls pfSense</li>
-                                        <li>Aplicação e gerenciamento de GPOs</li>
-                                        <li>Rotinas de backup e acompanhamento de serviços</li>
-                                        <li>Suporte a usuários, resolução de incidentes e manutenção de hardware e software</li>
+                                    <ul class="timeline-list" data-stagger>
+                                        <li data-i18n="exp.1.li1">Gestão de projetos de implantação</li>
+                                        <li data-i18n="exp.1.li2">Administração de servidores, máquinas virtuais e firewalls</li>
+                                        <li data-i18n="exp.1.li3">Ambientes virtualizados com Proxmox</li>
+                                        <li data-i18n="exp.1.li4">Roteadores MikroTik e firewalls pfSense</li>
+                                        <li data-i18n="exp.1.li5">Aplicação e gerenciamento de GPOs</li>
+                                        <li data-i18n="exp.1.li6">Rotinas de backup e acompanhamento de serviços</li>
+                                        <li data-i18n="exp.1.li7">Suporte a usuários, resolução de incidentes e manutenção de hardware e software</li>
                                     </ul>
-                                    <div class="timeline-tags">
+                                    <div class="timeline-tags" data-stagger>
                                         <span>Proxmox</span><span>pfSense</span><span>MikroTik</span><span>GPO</span><span>Backup</span><span>Cloud</span>
                                     </div>
                                 </article>
@@ -198,21 +203,21 @@
                                     <header class="timeline-head">
                                         <span class="timeline-icon"><i class="fas fa-laptop-code"></i></span>
                                         <div>
-                                            <span class="timeline-period">Projetos sob demanda</span>
-                                            <h4>Desenvolvedor Web Freelancer</h4>
-                                            <p class="timeline-company">Autônomo · Remoto</p>
+                                            <span class="timeline-period" data-i18n="exp.2.period">Projetos sob demanda</span>
+                                            <h4 data-i18n="exp.2.role">Desenvolvedor Web Freelancer</h4>
+                                            <p class="timeline-company" data-i18n="exp.2.company">Autônomo · Remoto</p>
                                         </div>
                                     </header>
-                                    <p class="timeline-text">
+                                    <p class="timeline-text" data-i18n="exp.2.text">
                                         Desenvolvimento de sistemas web sob medida de ponta a ponta, atuando em front-end,
                                         back-end e banco de dados, do levantamento do problema à publicação e suporte.
                                     </p>
-                                    <ul class="timeline-list">
-                                        <li><a href="#case-risenglish"><strong>Risenglish</strong></a>: site institucional e sistema de gestão da escola</li>
-                                        <li><a href="#case-encontre"><strong>Encontre o Campo</strong></a>: marketplace do agronegócio com módulo de frete</li>
-                                        <li>Hospedagem, publicação e manutenção dos sistemas</li>
+                                    <ul class="timeline-list" data-stagger>
+                                        <li data-i18n="exp.2.li1"><a href="#case-risenglish"><strong>Risenglish</strong></a>: site institucional e sistema de gestão da escola</li>
+                                        <li data-i18n="exp.2.li2"><a href="#case-encontre"><strong>Encontre o Campo</strong></a>: marketplace do agronegócio com módulo de frete</li>
+                                        <li data-i18n="exp.2.li3">Hospedagem, publicação e manutenção dos sistemas</li>
                                     </ul>
-                                    <div class="timeline-tags">
+                                    <div class="timeline-tags" data-stagger>
                                         <span>Laravel</span><span>PHP</span><span>JavaScript</span><span>SQL</span>
                                     </div>
                                 </article>
@@ -224,22 +229,22 @@
                         <div class="feature">
                             <i class="fas fa-code"></i>
                             <div>
-                                <h4>Desenvolvimento Web</h4>
-                                <p>Sistemas sob medida de ponta a ponta: front-end, back-end e banco de dados</p>
+                                <h4 data-i18n="about.f1.title">Desenvolvimento Web</h4>
+                                <p data-i18n="about.f1.text">Sistemas sob medida de ponta a ponta: front-end, back-end e banco de dados</p>
                             </div>
                         </div>
                         <div class="feature">
                             <i class="fas fa-server"></i>
                             <div>
-                                <h4>Infraestrutura &amp; Redes</h4>
-                                <p>Virtualização (Proxmox), firewalls (pfSense), MikroTik e automação de ambientes</p>
+                                <h4 data-i18n="about.f2.title">Infraestrutura &amp; Redes</h4>
+                                <p data-i18n="about.f2.text">Virtualização (Proxmox), firewalls (pfSense), MikroTik e automação de ambientes</p>
                             </div>
                         </div>
                         <div class="feature">
                             <i class="fas fa-globe"></i>
                             <div>
-                                <h4>Comunicação</h4>
-                                <p>Inglês avançado para ambientes internacionais</p>
+                                <h4 data-i18n="about.f3.title">Comunicação</h4>
+                                <p data-i18n="about.f3.text">Inglês avançado para ambientes internacionais</p>
                             </div>
                         </div>
                     </div>
@@ -248,34 +253,13 @@
         </section>
 
         <!-- ===================== SLIDE: ABERTURA PROJETOS ===================== -->
-        <section id="projects" class="slide statement" data-title="Projetos">
+        <section id="projects" class="slide statement" data-title="Projetos" data-i18n-attr="data-title:nav.projects">
             <div class="container">
-                <p class="eyebrow" data-reveal="up"><span class="section-number">02.</span> Projetos</p>
-                <h2 class="statement-title" data-split>Problemas reais, resolvidos com sistemas sob medida.</h2>
-                <p class="statement-sub" data-reveal="up" style="--d: .4s">
+                <p class="eyebrow" data-reveal="up"><span class="section-number">02.</span> <span data-i18n="nav.projects">Projetos</span></p>
+                <h2 class="statement-title" data-split data-i18n="projects.title">Problemas reais, resolvidos com sistemas sob medida.</h2>
+                <p class="statement-sub" data-reveal="up" style="--d: .4s" data-i18n="projects.subtitle">
                     Projetos que desenvolvi de ponta a ponta, do problema inicial à solução no ar.
                 </p>
-
-                <div class="process" data-stagger>
-                    <div class="process-step">
-                        <span class="process-num">01</span>
-                        <i class="fas fa-magnifying-glass"></i>
-                        <h3>Entender</h3>
-                        <p>Mapeio a rotina do cliente e onde o processo atual trava.</p>
-                    </div>
-                    <div class="process-step">
-                        <span class="process-num">02</span>
-                        <i class="fas fa-code"></i>
-                        <h3>Construir</h3>
-                        <p>Front-end, back-end e banco de dados pensados para aquele negócio.</p>
-                    </div>
-                    <div class="process-step">
-                        <span class="process-num">03</span>
-                        <i class="fas fa-rocket"></i>
-                        <h3>Entregar</h3>
-                        <p>Publicação, hospedagem e suporte para o sistema seguir evoluindo.</p>
-                    </div>
-                </div>
             </div>
         </section>
 
@@ -287,10 +271,10 @@
                     <div>
                         <div class="case-tags" data-reveal="up">
                             <span class="project-badge">Freelance</span>
-                            <span class="case-type">Site institucional + Sistema de gestão</span>
+                            <span class="case-type" data-i18n="case.1.type">Site institucional + Sistema de gestão</span>
                         </div>
                         <h2 class="case-title" data-split>Risenglish</h2>
-                        <p class="case-lead" data-reveal="up" style="--d: .3s">
+                        <p class="case-lead" data-reveal="up" style="--d: .3s" data-i18n="case.1.lead">
                             Escola de inglês online focada em conversação, com acompanhamento individual de cada aluno.
                         </p>
                     </div>
@@ -303,51 +287,34 @@
                                 <span></span><span></span><span></span>
                                 <div class="browser-url"><i class="fas fa-lock"></i> risenglish.com.br</div>
                             </div>
-                            <img src="img/risenglish.png" alt="Página inicial do site Risenglish" loading="lazy">
+                            <img src="img/risenglish.png" alt="Página inicial do site Risenglish" data-i18n-attr="alt:case.1.alt" width="1905" height="908" loading="lazy">
                         </div>
                         <dl class="case-meta" data-stagger>
-                            <div><dt>Cliente</dt><dd>Risenglish</dd></div>
+                            <div><dt data-i18n="case.client">Cliente</dt><dd>Risenglish</dd></div>
                         </dl>
                         <a href="https://risenglish.com.br/" target="_blank" class="btn btn-outline case-link" data-reveal="up">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver projeto no ar
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="case.live">Ver projeto no ar</span>
                         </a>
                     </div>
 
                     <div class="case-story">
-                        <article class="story-block problem" data-reveal="right">
-                            <h3><i class="fas fa-triangle-exclamation"></i> O desafio</h3>
-                            <p>
-                                A organização da escola (turmas, agenda de aulas e a evolução pedagógica de cada
-                                aluno) dependia de controles manuais e espalhados. Além disso, a Risenglish não
-                                tinha um site que apresentasse seu método e transformasse visitantes em alunos.
+                        <article class="story-block" data-reveal="right">
+                            <h3><i class="fas fa-layer-group"></i> <span data-i18n="case.about">Sobre o sistema</span></h3>
+                            <p data-i18n="case.1.text">
+                                Site institucional e sistema de gestão integrados, feitos de ponta a ponta. O site apresenta
+                                o método da escola e leva o visitante à matrícula. A área logada <strong>centraliza turmas,
+                                aulas e a evolução de cada aluno</strong>, que antes ficavam em controles manuais e espalhados.
                             </p>
-                        </article>
 
-                        <article class="story-block solution" data-reveal="right" style="--d: .1s">
-                            <h3><i class="fas fa-lightbulb"></i> A solução</h3>
-                            <p>
-                                Desenvolvi de ponta a ponta um site institucional e um sistema de gestão integrado.
-                                O site comunica a metodologia em três etapas (<strong>Aquisição, Prática e Ajuste</strong>)
-                                e leva o visitante à matrícula, enquanto a área logada centraliza a operação da escola.
-                            </p>
-                        </article>
-
-                        <article class="story-block delivered" data-reveal="right" style="--d: .2s">
-                            <h3><i class="fas fa-circle-check"></i> O que foi entregue</h3>
+                            <h4 data-i18n="case.delivered">O que foi entregue</h4>
                             <ul class="check-list" data-stagger>
-                                <li>Site institucional responsivo, alinhado à identidade da marca</li>
-                                <li>Área logada com acesso por perfil</li>
-                                <li>Controle de turmas e alunos</li>
-                                <li>Agendamento de aulas</li>
-                                <li>Acompanhamento pedagógico individual</li>
-                                <li>Canais de conversão: formulário de inscrição e WhatsApp</li>
+                                <li data-i18n="case.1.li1">Site responsivo, alinhado à identidade da marca</li>
+                                <li data-i18n="case.1.li2">Área logada com acesso por perfil</li>
+                                <li data-i18n="case.1.li3">Gestão de turmas, alunos e agenda de aulas</li>
+                                <li data-i18n="case.1.li4">Acompanhamento pedagógico individual</li>
+                                <li data-i18n="case.1.li5">Captação por formulário de inscrição e WhatsApp</li>
                             </ul>
                         </article>
-
-                        <p class="case-result" data-reveal="up">
-                            <i class="fas fa-chart-line"></i>
-                            Resultado: operação centralizada em um único sistema e uma vitrine digital profissional para captar novos alunos.
-                        </p>
                     </div>
                 </div>
             </div>
@@ -361,10 +328,10 @@
                     <div>
                         <div class="case-tags" data-reveal="up">
                             <span class="project-badge">Freelance</span>
-                            <span class="case-type">Marketplace + Logística</span>
+                            <span class="case-type" data-i18n="case.2.type">Marketplace + Logística</span>
                         </div>
                         <h2 class="case-title" data-split>Encontre o Campo</h2>
-                        <p class="case-lead" data-reveal="up" style="--d: .3s">
+                        <p class="case-lead" data-reveal="up" style="--d: .3s" data-i18n="case.2.lead">
                             Marketplace do agronegócio que conecta produtores, compradores e transportadores em todo o Brasil.
                         </p>
                     </div>
@@ -377,52 +344,34 @@
                                 <span></span><span></span><span></span>
                                 <div class="browser-url"><i class="fas fa-lock"></i> encontreocampo.com.br</div>
                             </div>
-                            <img src="img/encontreocampo.png" alt="Página inicial do Encontre o Campo" loading="lazy">
+                            <img src="img/encontreocampo.png" alt="Página inicial do Encontre o Campo" data-i18n-attr="alt:case.2.alt" width="1900" height="907" loading="lazy">
                         </div>
                         <dl class="case-meta" data-stagger>
-                            <div><dt>Cliente</dt><dd>Encontre o Campo</dd></div>
+                            <div><dt data-i18n="case.client">Cliente</dt><dd>Encontre o Campo</dd></div>
                         </dl>
                         <a href="https://encontreocampo.com.br/" target="_blank" class="btn btn-outline case-link" data-reveal="up">
-                            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver projeto no ar
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i> <span data-i18n="case.live">Ver projeto no ar</span>
                         </a>
                     </div>
 
                     <div class="case-story">
-                        <article class="story-block problem" data-reveal="right">
-                            <h3><i class="fas fa-triangle-exclamation"></i> O desafio</h3>
-                            <p>
-                                Produtores rurais têm dificuldade de alcançar compradores fora do mercado local e
-                                dependem de intermediários. Comerciantes e atacadistas, por sua vez, precisam de
-                                segurança para negociar com quem não conhecem. Além disso, o frete entre o campo e o
-                                comprador é um gargalo constante.
+                        <article class="story-block" data-reveal="left">
+                            <h3><i class="fas fa-layer-group"></i> <span data-i18n="case.about">Sobre o sistema</span></h3>
+                            <p data-i18n="case.2.text">
+                                Plataforma que reúne <strong>produtor, comprador e transportador</strong> em um só lugar. O produtor
+                                vende para além do mercado local, o comprador negocia com contas verificadas e o frete,
+                                gargalo constante no campo, já faz parte da venda.
                             </p>
-                        </article>
 
-                        <article class="story-block solution" data-reveal="right" style="--d: .1s">
-                            <h3><i class="fas fa-lightbulb"></i> A solução</h3>
-                            <p>
-                                Construí uma plataforma que reúne <strong>três perfis</strong> (produtor, comprador e
-                                transportador) em um só ecossistema, com camadas de verificação para gerar confiança
-                                e um módulo de frete integrado à venda.
-                            </p>
-                        </article>
-
-                        <article class="story-block delivered" data-reveal="right" style="--d: .2s">
-                            <h3><i class="fas fa-circle-check"></i> O que foi entregue</h3>
+                            <h4 data-i18n="case.delivered">O que foi entregue</h4>
                             <ul class="check-list" data-stagger>
-                                <li>Marketplace de anúncios com fluxos de compra e venda</li>
-                                <li>Cadastro em etapas para pessoa física e jurídica (CNPJ), com endereço preenchido pelo CEP</li>
-                                <li>Verificação de identidade com selfie e documento (frente e verso)</li>
-                                <li>Aprovação de contas pela equipe antes do acesso</li>
-                                <li>Planos gerenciados pelo próprio painel do usuário</li>
-                                <li>Módulo de transporte: cadastro com ANTT e veículo, e escolha de fretes por rota</li>
+                                <li data-i18n="case.2.li1">Marketplace de anúncios com fluxos de compra e venda</li>
+                                <li data-i18n="case.2.li2">Cadastro de pessoa física e jurídica, com aprovação da equipe</li>
+                                <li data-i18n="case.2.li3">Verificação de identidade com selfie e documento</li>
+                                <li data-i18n="case.2.li4">Planos gerenciados pelo painel do usuário</li>
+                                <li data-i18n="case.2.li5">Módulo de transporte com escolha de fretes por rota</li>
                             </ul>
                         </article>
-
-                        <p class="case-result" data-reveal="up">
-                            <i class="fas fa-chart-line"></i>
-                            Resultado: um canal de vendas nacional para o produtor, compra segura para o comprador e renda por entrega para o transportador.
-                        </p>
                     </div>
                 </div>
             </div>
@@ -435,11 +384,11 @@
                     <span class="case-index" data-reveal="left">03</span>
                     <div>
                         <div class="case-tags" data-reveal="up">
-                            <span class="project-badge badge-muted">TCC</span>
-                            <span class="case-type">Sistema de gestão de oficina</span>
+                            <span class="project-badge badge-muted" data-i18n="case.3.badge">TCC</span>
+                            <span class="case-type" data-i18n="case.3.type">Sistema de gestão de oficina</span>
                         </div>
                         <h2 class="case-title" data-split>IMM</h2>
-                        <p class="case-lead" data-reveal="up" style="--d: .3s">
+                        <p class="case-lead" data-reveal="up" style="--d: .3s" data-i18n="case.3.lead">
                             Integrated Mechanical Management: gestão de oficina mecânica com acompanhamento do serviço em tempo real pelo cliente.
                         </p>
                     </div>
@@ -452,45 +401,33 @@
                                 <span></span><span></span><span></span>
                                 <div class="browser-url"><i class="fab fa-github"></i> jorgeapontes/Gestao_oficina_TCC</div>
                             </div>
-                            <img src="img/immTCC.png" alt="Tela de login do sistema IMM" loading="lazy">
+                            <img src="img/immTCC.png" alt="Tela de login do sistema IMM" data-i18n-attr="alt:case.3.alt" width="1908" height="907" loading="lazy">
                         </div>
                         <dl class="case-meta" data-stagger>
-                            <div><dt>Tipo</dt><dd>Trabalho de Conclusão de Curso (FATEC)</dd></div>
+                            <div><dt data-i18n="case.type">Tipo</dt><dd data-i18n="case.3.degree">Trabalho de Conclusão de Curso (FATEC)</dd></div>
                             <div><dt>Stack</dt><dd>PHP, MySQL, JavaScript, Chart.js</dd></div>
                         </dl>
                         <a href="https://github.com/jorgeapontes/Gestao_oficina_TCC" target="_blank" class="btn btn-outline case-link" data-reveal="up">
-                            <i class="fab fa-github"></i> Ver código no GitHub
+                            <i class="fab fa-github"></i> <span data-i18n="case.code">Ver código no GitHub</span>
                         </a>
                     </div>
 
                     <div class="case-story">
-                        <article class="story-block problem" data-reveal="right">
-                            <h3><i class="fas fa-triangle-exclamation"></i> O desafio</h3>
-                            <p>
-                                Em muitas oficinas, o controle de clientes, veículos e serviços fica em papel ou
-                                planilhas. O cliente não sabe em que etapa está o carro e precisa ligar para
-                                perguntar, e o dono da oficina não tem números sobre prazos, demanda e satisfação.
+                        <article class="story-block" data-reveal="right">
+                            <h3><i class="fas fa-layer-group"></i> <span data-i18n="case.about">Sobre o sistema</span></h3>
+                            <p data-i18n="case.3.text">
+                                Sistema web que tira o controle da oficina do papel e das planilhas. Cada atendimento gera um
+                                protocolo que o <strong>cliente acompanha em estilo "rastreio"</strong>, com etapas, fotos e previsão de
+                                entrega, enquanto o dono da oficina enxerga prazos, demanda e satisfação.
                             </p>
-                        </article>
 
-                        <article class="story-block solution" data-reveal="right" style="--d: .1s">
-                            <h3><i class="fas fa-lightbulb"></i> A solução</h3>
-                            <p>
-                                Um sistema web responsivo com <strong>três perfis</strong> (cliente, colaborador e
-                                administrador). Cada atendimento gera um protocolo que o cliente acompanha em
-                                estilo "rastreio", com etapas, linha do tempo, previsão de entrega e fotos.
-                            </p>
-                        </article>
-
-                        <article class="story-block delivered" data-reveal="right" style="--d: .2s">
-                            <h3><i class="fas fa-circle-check"></i> O que foi construído</h3>
+                            <h4 data-i18n="case.delivered">O que foi entregue</h4>
                             <ul class="check-list" data-stagger>
-                                <li>Registro de ocorrências por placa, com protocolo e etapas do atendimento</li>
-                                <li>Notificações a cada mudança de status, foto nova ou avaliação</li>
-                                <li>Histórico imutável com PDF e avaliação do atendimento pelo cliente</li>
-                                <li>Lembrete de revisão preventiva para veículos sem serviço há 6 meses</li>
-                                <li>Relatórios com gráficos: prazos, desempenho por colaborador e satisfação</li>
-                                <li>Segurança: CSRF, prepared statements, limite de tentativas e fotos sem EXIF/GPS</li>
+                                <li data-i18n="case.3.li1">Perfis de cliente, colaborador e administrador</li>
+                                <li data-i18n="case.3.li2">Atendimentos por placa, com notificação a cada mudança de status</li>
+                                <li data-i18n="case.3.li3">Histórico em PDF e avaliação do atendimento</li>
+                                <li data-i18n="case.3.li4">Lembrete de revisão preventiva</li>
+                                <li data-i18n="case.3.li5">Relatórios com gráficos de prazos, desempenho e satisfação</li>
                             </ul>
                         </article>
                     </div>
@@ -498,7 +435,7 @@
 
                 <a href="https://github.com/jorgeapontes" target="_blank" class="projects-more" data-reveal="up">
                     <i class="fab fa-github"></i>
-                    <span>
+                    <span data-i18n="projects.more">
                         <strong>Ver todos os projetos</strong>
                         Código, estudos e experimentos no meu GitHub
                     </span>
@@ -508,23 +445,23 @@
         </section>
 
         <!-- ===================== SLIDE: SKILLS ===================== -->
-        <section id="skills" class="slide skills" data-title="Skills">
+        <section id="skills" class="slide skills" data-title="Skills" data-i18n-attr="data-title:nav.skills">
             <div class="container">
                 <div class="section-header">
                     <h2 class="section-title" data-reveal="up">
                         <span class="section-number">03.</span>
-                        Skills & Tecnologias
+                        <span data-i18n="skills.title">Skills & Tecnologias</span>
                     </h2>
-                    <p class="section-subtitle" data-reveal="up" style="--d: .1s">Ferramentas que utilizo no dia a dia</p>
+                    <p class="section-subtitle" data-reveal="up" style="--d: .1s" data-i18n="skills.subtitle">Ferramentas que utilizo no dia a dia</p>
                 </div>
 
                 <div class="skills-grid" data-stagger>
                     <div class="skill-category">
                         <h3 class="skill-category-title">
                             <i class="fas fa-desktop"></i>
-                            Desenvolvimento
+                            <span data-i18n="skills.dev">Desenvolvimento</span>
                         </h3>
-                        <div class="skill-items">
+                        <div class="skill-items" data-stagger>
                             <div class="skill-item">
                                 <i class="devicon-laravel-original colored"></i>
                                 <span>Laravel</span>
@@ -547,16 +484,16 @@
                     <div class="skill-category">
                         <h3 class="skill-category-title">
                             <i class="fas fa-network-wired"></i>
-                            TI & Infra
+                            <span data-i18n="skills.infra">TI & Infra</span>
                         </h3>
-                        <div class="skill-items">
+                        <div class="skill-items" data-stagger>
                             <div class="skill-item">
                                 <i class="devicon-linux-plain colored"></i>
                                 <span>Linux</span>
                             </div>
                             <div class="skill-item">
                                 <i class="fa-solid fa-shield"></i>
-                                <span>Segurança</span>
+                                <span data-i18n="skills.security">Segurança</span>
                             </div>
                             <div class="skill-item">
                                 <i class="devicon-pfsense-original"></i>
@@ -572,9 +509,9 @@
                     <div class="skill-category">
                         <h3 class="skill-category-title">
                             <i class="fas fa-terminal"></i>
-                            Outros
+                            <span data-i18n="skills.other">Outros</span>
                         </h3>
-                        <div class="skill-items">
+                        <div class="skill-items" data-stagger>
                             <div class="skill-item">
                                 <i class="devicon-python-plain colored"></i>
                                 <span>Python</span>
@@ -598,12 +535,12 @@
         </section>
 
         <!-- ===================== SLIDE: CONTATO ===================== -->
-        <section id="contact" class="slide contact" data-title="Contato">
+        <section id="contact" class="slide contact" data-title="Contato" data-i18n-attr="data-title:nav.contact">
             <div class="container">
                 <div class="contact-content">
-                    <p class="eyebrow" data-reveal="up"><span class="section-number">04.</span> Contato</p>
-                    <h2 class="contact-title" data-split>Tem um projeto ou uma oportunidade?</h2>
-                    <p class="contact-sub" data-reveal="up" style="--d: .35s">
+                    <p class="eyebrow" data-reveal="up"><span class="section-number">04.</span> <span data-i18n="nav.contact">Contato</span></p>
+                    <h2 class="contact-title" data-split data-i18n="contact.title">Tem um projeto ou uma oportunidade?</h2>
+                    <p class="contact-sub" data-reveal="up" style="--d: .35s" data-i18n="contact.subtitle">
                         Seja uma vaga em infraestrutura ou desenvolvimento, ou um sistema sob medida para o seu negócio, vamos conversar.
                     </p>
 
@@ -636,18 +573,18 @@
 
     <footer class="footer">
         <div class="container">
-            <div class="footer-content">
+            <div class="footer-content" data-stagger>
                 <div class="footer-logo">
                     <img src="img/20251103_1152_Logo Futurista JP_simple_compose_01k95390bmewasjzc169mhg06s.png" alt="Logo">
                     <span>Jorge</span>
                 </div>
 
                 <div class="footer-links">
-                    <a href="#home">Início</a>
-                    <a href="#about">Sobre</a>
-                    <a href="#projects">Projetos</a>
-                    <a href="#skills">Skills</a>
-                    <a href="#contact">Contato</a>
+                    <a href="#home" data-i18n="nav.home">Início</a>
+                    <a href="#about" data-i18n="nav.about">Sobre</a>
+                    <a href="#projects" data-i18n="nav.projects">Projetos</a>
+                    <a href="#skills" data-i18n="nav.skills">Skills</a>
+                    <a href="#contact" data-i18n="nav.contact">Contato</a>
                 </div>
 
                 <div class="footer-social">
@@ -658,11 +595,12 @@
             </div>
 
             <div class="footer-bottom">
-                <p>&copy; 2026 Jorge. Todos os direitos reservados.</p>
+                <p data-i18n="footer.rights">&copy; 2026 Jorge. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
 
+    <script src="js/i18n.js"></script>
     <script src="js/script.js"></script>
 </body>
 </html>

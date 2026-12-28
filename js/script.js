@@ -19,11 +19,48 @@ document.addEventListener('DOMContentLoaded', () => {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const pad = (n) => String(n).padStart(2, '0');
 
+    // ========================
+    // Idioma (PT no HTML, EN em js/i18n.js)
+    // ========================
+    const langSwitch = document.getElementById('langSwitch');
+    const i18nTexts = Array.from(document.querySelectorAll('[data-i18n]'));
+    const i18nAttrs = Array.from(document.querySelectorAll('[data-i18n-attr]')).map(el => {
+        const [attr, key] = el.dataset.i18nAttr.split(':');
+        return { el, attr, key };
+    });
+
+    // Guarda o português original antes de qualquer animação mexer nos textos
+    const dictionaries = { pt: { ...window.I18N.pt }, en: window.I18N.en };
+    i18nTexts.forEach(el => { dictionaries.pt[el.dataset.i18n] = el.innerHTML.trim(); });
+    i18nAttrs.forEach(({ el, attr, key }) => { dictionaries.pt[key] = el.getAttribute(attr); });
+
+    // O armazenamento pode estar bloqueado (ex.: navegação privada)
+    const readLang = () => {
+        try { return localStorage.getItem('lang') === 'en' ? 'en' : 'pt'; } catch { return 'pt'; }
+    };
+    const saveLang = (value) => {
+        try { localStorage.setItem('lang', value); } catch { /* segue sem lembrar a escolha */ }
+    };
+
+    let lang = readLang();
+    const t = (key) => dictionaries[lang][key] ?? dictionaries.pt[key];
+
+    const translatePage = () => {
+        document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+        i18nTexts.forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+        i18nAttrs.forEach(({ el, attr, key }) => el.setAttribute(attr, t(key)));
+        langSwitch.classList.toggle('is-en', lang === 'en');
+        langSwitch.setAttribute('aria-label', t('ui.switch'));
+    };
+    translatePage();
+
     // Prepara o subtítulo: o texto "fantasma" reserva o espaço e o digitado fica por cima
     const typewriter = document.getElementById('typewriter');
-    const twFull = typewriter ? typewriter.textContent.trim() : '';
+    let twFull = '';
     let twText = null;
-    if (typewriter) {
+    let twTimer = 0;
+    const setupTypewriter = () => {
+        twFull = typewriter.textContent.trim();
         typewriter.setAttribute('aria-label', twFull);
         typewriter.textContent = '';
         const ghost = document.createElement('span');
@@ -34,7 +71,8 @@ document.addEventListener('DOMContentLoaded', () => {
         twText.className = 'tw-text';
         twText.setAttribute('aria-hidden', 'true');
         typewriter.append(ghost, twText);
-    }
+    };
+    if (typewriter) setupTypewriter();
 
     // ========================
     // Menu mobile toggle
@@ -76,27 +114,75 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================
     // Scroll suave para links internos
     // ========================
-    const scrollToElement = (el) => {
-        window.scrollTo({ top: el.offsetTop, behavior: reduceMotion ? 'auto' : 'smooth' });
+    // Animação própria (em vez de behavior: 'smooth') porque o navegador desliga a rolagem suave
+    // quando o sistema está com efeitos de animação desativados, e a página "teleportava".
+    const root = document.documentElement;
+    let glideFrame = 0;
+
+    const stopGlide = () => {
+        if (!glideFrame) return;
+        cancelAnimationFrame(glideFrame);
+        glideFrame = 0;
+        root.classList.remove('is-gliding');
     };
 
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
+    const easeInOut = (t) => (t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
 
-            const targetElement = document.querySelector(targetId);
-            if (targetElement) {
-                e.preventDefault();
-                scrollToElement(targetElement);
+    const scrollToElement = (el) => {
+        stopGlide();
+
+        // Recalculado a cada quadro: a altura da página pode mudar no caminho
+        const getTarget = () => {
+            const max = root.scrollHeight - window.innerHeight;
+            return Math.min(el.getBoundingClientRect().top + window.scrollY, max);
+        };
+
+        const from = window.scrollY;
+        const distance = Math.abs(getTarget() - from);
+        if (distance < 2) return;
+
+        // Seções mais distantes levam um pouco mais, entre 0,7s e 1,4s
+        const duration = Math.min(1400, 600 + distance * 0.15);
+        let start = null;
+        root.classList.add('is-gliding');
+
+        const step = (now) => {
+            if (start === null) start = now;
+            const t = Math.min(1, (now - start) / duration);
+            window.scrollTo(0, from + (getTarget() - from) * easeInOut(t));
+            if (t < 1) {
+                glideFrame = requestAnimationFrame(step);
+            } else {
+                stopGlide();
             }
-        });
+        };
+        glideFrame = requestAnimationFrame(step);
+    };
+
+    // O visitante sempre pode interromper o deslizamento
+    ['wheel', 'touchstart', 'pointerdown'].forEach(type => {
+        window.addEventListener(type, stopGlide, { passive: true });
+    });
+
+    // Um único listener no documento: a troca de idioma recria os links que ficam dentro dos textos
+    document.addEventListener('click', (e) => {
+        const anchor = e.target.closest('a[href^="#"]');
+        if (!anchor) return;
+
+        const targetId = anchor.getAttribute('href');
+        if (targetId === '#') return;
+
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+            e.preventDefault();
+            scrollToElement(targetElement);
+        }
     });
 
     // ========================
     // Títulos divididos em palavras (animação linha a linha)
     // ========================
-    document.querySelectorAll('[data-split]').forEach(el => {
+    const splitWords = (el) => {
         const words = el.textContent.trim().split(/\s+/);
         el.setAttribute('aria-label', el.textContent.trim());
         el.textContent = '';
@@ -112,7 +198,8 @@ document.addEventListener('DOMContentLoaded', () => {
             el.appendChild(outer);
             if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
         });
-    });
+    };
+    document.querySelectorAll('[data-split]').forEach(splitWords);
 
     // Índice para animação em sequência
     document.querySelectorAll('[data-stagger]').forEach(group => {
@@ -144,17 +231,27 @@ document.addEventListener('DOMContentLoaded', () => {
             return;
         }
 
+        // Um elemento 100% recortado (clip) nunca conta como visível: quem é observado é o pai dele
+        const clipByParent = new Map();
+
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (!entry.isIntersecting) return;
-                const el = entry.target;
+                const el = clipByParent.get(entry.target) || entry.target;
                 el.classList.add('is-visible');
-                observer.unobserve(el);
+                observer.unobserve(entry.target);
                 if (!el.hasAttribute('data-split')) cleanup(el);
             });
         }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
-        revealTargets.forEach(el => observer.observe(el));
+        revealTargets.forEach(el => {
+            if (el.dataset.reveal === 'clip') {
+                clipByParent.set(el.parentElement, el);
+                observer.observe(el.parentElement);
+            } else {
+                observer.observe(el);
+            }
+        });
 
         // Linha da timeline de experiência: classe permanente (não passa pelo cleanup)
         const timelineObserver = new IntersectionObserver((entries) => {
@@ -203,16 +300,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // ========================
     slideTotal.textContent = pad(slides.length);
 
-    const dots = slides.map((slide, i) => {
+    const dots = slides.map(slide => {
         const dot = document.createElement('button');
         dot.className = 'slide-dot';
         dot.type = 'button';
-        dot.dataset.label = slide.dataset.title || '';
-        dot.setAttribute('aria-label', `Ir para ${slide.dataset.title || 'slide ' + (i + 1)}`);
         dot.addEventListener('click', () => scrollToElement(slide));
         dotsNav.appendChild(dot);
         return dot;
     });
+
+    const labelDots = () => {
+        dots.forEach((dot, i) => {
+            const title = slides[i].dataset.title || '';
+            dot.dataset.label = title;
+            dot.setAttribute('aria-label', `${t('ui.goTo')} ${title || 'slide ' + (i + 1)}`);
+        });
+    };
+    labelDots();
 
     // Cada slide aponta para o item do menu correspondente (os cases ficam em "Projetos")
     const navIds = Array.from(navLinksElements).map(link => link.getAttribute('href').slice(1));
@@ -290,14 +394,69 @@ document.addEventListener('DOMContentLoaded', () => {
     onScroll();
 
     // ========================
+    // Troca de idioma
+    // ========================
+    const switchLang = () => {
+        // Os textos mudam de tamanho: guarda a posição dentro do slide atual para não perder o lugar
+        const slide = slides[getCurrentIndex()];
+        const before = slide.getBoundingClientRect();
+        const ratio = before.top < 0 ? before.top / before.height : 0;
+
+        translatePage();
+        document.querySelectorAll('[data-split][data-i18n]').forEach(splitWords);
+        labelDots();
+        slideLabel.textContent = slide.dataset.title || '';
+
+        // O subtítulo já digitado (ou no meio da digitação) aparece completo no novo idioma
+        if (typewriter) {
+            clearTimeout(twTimer);
+            const started = twText.dataset.started;
+            setupTypewriter();
+            if (started) {
+                twText.dataset.started = 'true';
+                twText.textContent = twFull;
+            }
+        }
+
+        const after = slide.getBoundingClientRect();
+        const top = before.top < 0 ? ratio * after.height : before.top;
+        window.scrollTo({ top: window.scrollY + after.top - top, behavior: 'instant' });
+        onScroll();
+    };
+
+    let langTimer = 0;
+    langSwitch.addEventListener('click', () => {
+        stopGlide();
+        lang = lang === 'en' ? 'pt' : 'en';
+        saveLang(lang);
+        langSwitch.classList.toggle('is-en', lang === 'en'); // o botão desliza na hora
+        document.body.classList.add('is-translating');
+        clearTimeout(langTimer);
+        // Troca os textos enquanto a página está apagada pelo fade
+        langTimer = setTimeout(() => {
+            switchLang();
+            document.body.classList.remove('is-translating');
+        }, 220);
+    });
+
+    // ========================
     // Teclado: setas avançam/voltam slides, como numa apresentação
     // ========================
     document.addEventListener('keydown', (e) => {
         const forward = ['ArrowDown', 'PageDown'].includes(e.key);
         const backward = ['ArrowUp', 'PageUp'].includes(e.key);
-        if (!forward && !backward) return;
+        if (!forward && !backward) {
+            stopGlide();
+            return;
+        }
         if (e.target.closest('input, textarea, select, [contenteditable]')) return;
         if (navLinks.classList.contains('active')) return;
+
+        // Já deslizando: ignora a repetição da tecla até chegar
+        if (glideFrame) {
+            e.preventDefault();
+            return;
+        }
 
         const index = getCurrentIndex();
         const rect = slides[index].getBoundingClientRect();
@@ -328,7 +487,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (i < twFull.length) {
                 // Pausa um pouco mais na pontuação, como alguém digitando
                 const delay = /[.,]/.test(twFull[i - 1]) ? 260 : 22 + Math.random() * 30;
-                setTimeout(step, delay);
+                twTimer = setTimeout(step, delay);
             } else {
                 twText.classList.remove('typing');
             }
